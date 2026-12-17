@@ -5,104 +5,196 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор для визначення часу опромінення</title>
     <style>
-        /* Стилі для адаптивності та збільшення шрифту для смартфонів */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f9;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
             margin: 0;
-            padding: 20px;
-            font-size: 18px; /* Базовий збільшений шрифт для мобільних */
+            padding: 18px 10px 32px 10px;
         }
+
         .container {
-            max-width: 500px;
-            margin: auto;
-            background: #fff;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: #0f1624;
+            padding: 24px 26px 26px 26px;
+            border: 2px solid #ffd700;
+            border-radius: 6px;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.65);
         }
+
         h1 {
-            color: #4a4a4a;
+            color: #ffd700;
+            font-size: 22px;
+            font-weight: 800;
             text-align: center;
-            font-size: 1.5em; /* Збільшений заголовок */
-            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 0 0 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ffd700;
         }
+
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        input[type="number"], select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 1em; /* Збільшений шрифт у полях введення */
+            margin-bottom: 6px;
+            color: #f3f4f6;
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        /* Стилі для кнопок */
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            margin-bottom: 16px;
+            background-color: #161f30;
+            color: #ffffff;
+            border: 1px solid #ffd700;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.35);
+        }
+
+        select option {
+            background-color: #161f30;
+            color: #ffffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
         .button-group button {
-            width: 100%;
-            padding: 15px;
+            flex: 1;
+            padding: 11px 16px;
             border: none;
-            border-radius: 8px;
-            font-size: 1.1em;
-            font-weight: bold;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: background-color 0.3s ease;
-            margin-top: 10px;
+            transition: background-color 0.2s ease;
         }
 
-        /* Кнопка "Очистити" (Світло-сірий колір) */
-        #clearButton {
-            background-color: #e0e0e0;
-            color: #333;
-        }
-        #clearButton:hover {
-            background-color: #cccccc;
-        }
-
-        /* Кнопка "Розрахувати" (Зелений колір) */
         #calculateButton {
-            background-color: #4CAF50; /* Зелений */
-            color: white;
-            margin-bottom: 20px;
-        }
-        #calculateButton:hover {
-            background-color: #45a049;
+            background-color: #ffd700;
+            color: #0b0f19;
         }
 
-        /* Стилі для результату */
-        #result {
-            background-color: #f0fff0;
-            border: 2px solid #4CAF50;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 25px;
-            text-align: center;
+        #calculateButton:hover {
+            background-color: #f0c800;
         }
-        #result p {
-            margin: 5px 0;
-            font-size: 1.2em;
-            font-weight: bold;
+
+        #clearButton {
+            background-color: #cc0000;
+            color: #ffffff;
+        }
+
+        #clearButton:hover {
+            background-color: #b30000;
+        }
+
+        .result-box {
+            background-color: #121a2a;
+            border: 1px solid #ffd700;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-top: 18px;
+        }
+
+        .result-section-title {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0 0 6px 0;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #243047;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-val {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .result-total {
+            color: #ffd700;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .result-note {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .result-error {
+            color: #f87171;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 8px 6px 20px 6px;
+            }
+            .container {
+                padding: 16px 14px 18px 14px;
+            }
+            h1 {
+                font-size: 18px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .result-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>⏳ Калькулятор для визначення часу опромінення</h1>
+    <h1>Калькулятор для визначення часу опромінення</h1>
 
     <form id="radiationForm">
         <label for="doseRate">Потужність дози за даними розвідки (мЗв/год):</label>
-        <input type="number" id="doseRate" step="0.001" min="0.001" required>
+        <input type="number" id="doseRate" step="0.001" min="0.001" placeholder="0" required>
 
         <label for="totalDose">Задана доза опромінення (мЗв):</label>
-        <input type="number" id="totalDose" step="0.01" min="0.01" required>
+        <input type="number" id="totalDose" step="0.01" min="0.01" placeholder="0" required>
 
         <label for="protectionFactor">Коефіцієнт захисту (Кз):</label>
         <select id="protectionFactor" required>
@@ -120,64 +212,85 @@
         </div>
     </form>
 
-    <div id="result">
-        <p>Результат з'явиться тут.</p>
+    <div id="result" class="result-box">
+        <div class="result-row">
+            <span>Потужність дози з урахуванням Кз:</span>
+            <span class="result-val">- мЗв/год</span>
+        </div>
+        <div class="result-row">
+            <span>Допустимий час перебування:</span>
+            <span class="result-total">-</span>
+        </div>
+        <div class="result-row">
+            <span>Час у годинах:</span>
+            <span class="result-val">- год</span>
+        </div>
     </div>
 </div>
 
 <script>
+    const defaultResultHTML = `
+        <div class="result-row">
+            <span>Потужність дози з урахуванням Кз:</span>
+            <span class="result-val">- мЗв/год</span>
+        </div>
+        <div class="result-row">
+            <span>Допустимий час перебування:</span>
+            <span class="result-total">-</span>
+        </div>
+        <div class="result-row">
+            <span>Час у годинах:</span>
+            <span class="result-val">- год</span>
+        </div>
+    `;
+
     document.getElementById('radiationForm').addEventListener('submit', function(e) {
-        e.preventDefault(); // Запобігаємо стандартній відправці форми
+        e.preventDefault();
         calculateTime();
     });
 
     document.getElementById('clearButton').addEventListener('click', function() {
         document.getElementById('radiationForm').reset();
-        document.getElementById('result').innerHTML = '<p>Результат з\'явиться тут.</p>';
+        document.getElementById('result').innerHTML = defaultResultHTML;
     });
 
-    /**
-     * Головна функція для розрахунку часу безпечного перебування.
-     */
     function calculateTime() {
-        const doseRate = parseFloat(document.getElementById('doseRate').value); // Pt (мЗв/год)
-        const totalDose = parseFloat(document.getElementById('totalDose').value); // D (мЗв)
-        const protectionFactor = parseFloat(document.getElementById('protectionFactor').value); // Кз
+        const doseRate = parseFloat(document.getElementById('doseRate').value);
+        const totalDose = parseFloat(document.getElementById('totalDose').value);
+        const protectionFactor = parseFloat(document.getElementById('protectionFactor').value);
 
         const resultDiv = document.getElementById('result');
 
-        // Перевірка на коректність введених даних
         if (isNaN(doseRate) || isNaN(totalDose) || doseRate <= 0 || totalDose <= 0) {
-            resultDiv.innerHTML = '<p style="color: red;">Помилка! Введіть коректні значення (> 0).</p>';
+            resultDiv.innerHTML = '<div class="result-error">Помилка! Введіть коректні значення (> 0).</div>';
             return;
         }
 
-        // 1. Розрахунок фактичної потужності дози з урахуванням захисту
         const actualDoseRate = doseRate / protectionFactor;
-
-        // 2. Розрахунок часу (у годинах)
         const timeInHours = totalDose / actualDoseRate;
 
-        // 3. Конвертація годин у години та хвилини
-        const hours = Math.floor(timeInHours);
-        const minutesFloat = (timeInHours - hours) * 60;
-        const minutes = Math.round(minutesFloat);
+        let hours = Math.floor(timeInHours);
+        let minutes = Math.round((timeInHours - hours) * 60);
+        if (minutes === 60) {
+            hours += 1;
+            minutes = 0;
+        }
 
-        // 4. Форматування та виведення результату
-        let outputHTML = `
-            <p><strong>✅ Результати розрахунку</strong></p>
-            <hr style="border-color: #ccc; width: 80%;">
-            <p>Потужність дози на місці: <br>
-               <span style="color: #007bff;">${actualDoseRate.toFixed(3)} мЗв/год</span></p>
-            <p><strong>Рекомендований час:</strong></p>
-            <p style="font-size: 1.4em; color: #4CAF50; margin: 15px 0;">
-                ${hours} год ${minutes} хв
-            </p>
-            <p style="font-size: 0.9em; color: #666;">
-                (${timeInHours.toFixed(2)} годин)
-            </p>
+        resultDiv.innerHTML = `
+            <div class="result-section-title">Результати розрахунку</div>
+            <div class="result-row">
+                <span>Потужність дози на місці (з урахуванням Кз):</span>
+                <span class="result-val">${actualDoseRate.toFixed(3)} мЗв/год</span>
+            </div>
+            <div class="result-row">
+                <span>Рекомендований час перебування:</span>
+                <span class="result-total">${hours} год ${minutes} хв</span>
+            </div>
+            <div class="result-row">
+                <span>Час у годинах:</span>
+                <span class="result-val">${timeInHours.toFixed(2)} год</span>
+            </div>
         `;
-        resultDiv.innerHTML = outputHTML;
     }
 </script>
 
