@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор для визначення часу опромінення</title>
+    <title>Калькулятор для розрахунку допустимого часу опромінення</title>
     <style>
         * {
             box-sizing: border-box;
@@ -187,13 +187,13 @@
 <body>
 
 <div class="container">
-    <h1>Калькулятор для визначення часу опромінення</h1>
+    <h1>Калькулятор для розрахунку допустимого часу опромінення</h1>
 
     <form id="radiationForm">
         <label for="doseRate">Потужність дози за даними розвідки (мЗв/год):</label>
         <input type="number" id="doseRate" step="0.001" min="0.001" placeholder="0" required>
 
-        <label for="totalDose">Задана доза опромінення (мЗв):</label>
+        <label for="totalDose">Встановлена доза опромінення (мЗв):</label>
         <input type="number" id="totalDose" step="0.01" min="0.01" placeholder="0" required>
 
         <label for="protectionFactor">Коефіцієнт захисту (Кз):</label>
@@ -218,7 +218,7 @@
             <span class="result-val">- мЗв/год</span>
         </div>
         <div class="result-row">
-            <span>Допустимий час перебування у зоні р/а забруднення:</span>
+            <span>Допустимий час опромінення:</span>
             <span class="result-total">-</span>
         </div>
         <div class="result-row">
@@ -235,7 +235,7 @@
             <span class="result-val">- мЗв/год</span>
         </div>
         <div class="result-row">
-            <span>Допустимий час перебування у зоні р/а забруднення:</span>
+            <span>Допустимий час опромінення:</span>
             <span class="result-total">-</span>
         </div>
         <div class="result-row">
@@ -283,7 +283,7 @@
                 <span class="result-val">${actualDoseRate.toFixed(3)} мЗв/год</span>
             </div>
             <div class="result-row">
-                <span>Рекомендований час перебування у зоні р/а забруднення:</span>
+                <span>Допустимий час опромінення:</span>
                 <span class="result-total">${hours} год ${minutes} хв</span>
             </div>
             <div class="result-row">
